@@ -1,10 +1,12 @@
 class LoginPage {
   constructor(page) {
     this.page = page;
-    this.emailInput = page.locator('#Email');
-    this.passwordInput = page.locator('#Password');
-    this.loginButton = page.locator('button.button-1.login-button');
-    this.messageError = page.locator('div.message-error.validation-summary-errors');
+    this.emailInput = page.locator("#Email");
+    this.passwordInput = page.locator("#Password");
+    this.loginButton = page.locator("button.button-1.login-button");
+    this.messageError = page.locator(
+      "div.message-error.validation-summary-errors",
+    );
   }
 
   async login(email, password) {

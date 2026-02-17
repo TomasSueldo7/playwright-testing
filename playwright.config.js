@@ -1,25 +1,25 @@
-const { defineConfig, devices } = require('@playwright/test');
-require('dotenv').config();
+const { defineConfig, devices } = require("@playwright/test");
+require("dotenv").config();
 
 module.exports = defineConfig({
-  testDir: './tests',
+  testDir: "./tests",
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
   workers: process.env.CI ? 1 : undefined,
-  reporter: 'html',
+  reporter: "html",
   use: {
-    trace: 'on-first-retry',
-    baseURL: 'https://demo.nopcommerce.com',
+    trace: "on-first-retry",
+    baseURL: "https://demo.nopcommerce.com",
     headless: true,
     viewport: { width: 1280, height: 720 },
     ignoreHTTPSErrors: true,
-    video: 'retain-on-failure',
+    video: "retain-on-failure",
   },
   projects: [
     {
-      name: 'chromium',
-      use: { ...devices['Desktop Chrome'] },
+      name: "chromium",
+      use: { ...devices["Desktop Chrome"] },
     },
   ],
 });

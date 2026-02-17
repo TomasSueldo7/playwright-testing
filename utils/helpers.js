@@ -1,5 +1,5 @@
-const playwrightExtra = require('playwright-extra');
-const stealth = require('puppeteer-extra-plugin-stealth')();
+const playwrightExtra = require("playwright-extra");
+const stealth = require("puppeteer-extra-plugin-stealth")();
 
 playwrightExtra.chromium.use(stealth);
 
@@ -11,11 +11,11 @@ async function launchBrowser() {
 }
 
 async function navigateToHome(page) {
-  await page.goto('/', { waitUntil: 'networkidle' });
+  await page.goto("/", { waitUntil: "networkidle" });
 }
 
 async function navigateToLogin(page) {
-  await page.goto('/login?returnUrl=%2F', { waitUntil: 'networkidle' });
+  await page.goto("/login?returnUrl=%2F", { waitUntil: "networkidle" });
 }
 
 module.exports = { launchBrowser, navigateToHome, navigateToLogin };
