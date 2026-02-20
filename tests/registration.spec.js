@@ -1,24 +1,12 @@
 const { test, expect } = require("@playwright/test");
-const { launchBrowser, navigateToHome } = require("../utils/helpers");
+const { navigateToHome } = require("../utils/helpers");
 const { HomePage } = require("../pages/homePage");
 const { RegisterPage } = require("../pages/registerPage");
 const { User } = require("../models/user.model");
 require("dotenv").config();
 
 test.describe("Registration scenarios", () => {
-  let browser, context, page;
-
-  test.beforeAll(async () => {
-    browser = await launchBrowser();
-    context = await browser.newContext();
-    page = await context.newPage();
-  });
-
-  test.afterAll(async () => {
-    await browser.close();
-  });
-
-  test("Successful registration", async () => {
+  test("Successful registration", async ({ page }) => {
     const user = new User(
       "male",
       "John",

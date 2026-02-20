@@ -1,23 +1,11 @@
 const { test, expect } = require("@playwright/test");
-const { launchBrowser, navigateToLogin } = require("../utils/helpers");
+const { navigateToLogin } = require("../utils/helpers");
 const { LoginPage } = require("../pages/loginPage");
 const { HomePage } = require("../pages/homePage");
 require("dotenv").config();
 
 test.describe("Login Scenario", () => {
-  let browser, context, page;
-
-  test.beforeAll(async () => {
-    browser = await launchBrowser();
-    context = await browser.newContext();
-    page = await context.newPage();
-  });
-
-  test.afterAll(async () => {
-    await browser.close();
-  });
-
-  test("Successful login with valid credentials", async () => {
+  test("Successful login with valid credentials", async ({ page }) => {
     await navigateToLogin(page);
 
     const loginPage = new LoginPage(page);
@@ -29,7 +17,7 @@ test.describe("Login Scenario", () => {
     expect(loggedIn).toBe(true);
   });
 
-  test("Failed login with invalid credentials", async () => {
+  test("Failed login with invalid credentials", async ({ page }) => {
     await navigateToLogin(page);
 
     const loginPage = new LoginPage(page);
